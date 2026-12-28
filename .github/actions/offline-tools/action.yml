@@ -1,0 +1,23 @@
+name: Offline test tools
+description: Select a Git with diff-pairs and provision Node for OpenCode tests.
+runs:
+  using: composite
+  steps:
+    - id: probe
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/probe.sh"
+    - name: Install Node.js for OpenCode
+      if: steps.probe.outputs.install_node == 'true'
+      uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        package-manager-cache: false
+    - name: Verify offline test tools
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(type -P git)" = "$LIBRA_TEST_GIT_BIN"
+        git --version
+        git diff-pairs -z </dev/null
+        node --version
+        node --input-type=module -e 'await import("node:fs/promises")'

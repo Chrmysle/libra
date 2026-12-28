@@ -35,21 +35,6 @@ chmod 700 "$scratch" 2>/dev/null || true
 
 scratch_env="$(to_runner_path "$scratch")"
 if [ -n "${GITHUB_ENV:-}" ]; then
-  # Tests that clear PATH still need the same Git as the other parity tests.
-  git_bin="$(type -P git)"
-  echo "LIBRA_TEST_GIT_BIN=$(to_runner_path "$git_bin")" >> "$GITHUB_ENV"
-
-  # Self-hosted Linux services may expose Node only to JavaScript actions.
-  # Reuse the runner's Node runtime when it is absent from the shell PATH.
-  if [ "${RUNNER_OS:-}" = Linux ] && ! command -v node >/dev/null 2>&1; then
-    node_dir="$runner_temp/../../externals/node24/bin"
-    if [ ! -x "$node_dir/node" ]; then
-      echo "Node.js is required for the OpenCode plugin tests" >&2
-      exit 1
-    fi
-    "$node_dir/node" --version
-    (cd "$node_dir" && pwd -P) >> "${GITHUB_PATH:?GITHUB_PATH must be set}"
-  fi
   echo "LIBRA_TEST_SCRATCH_DIR=$scratch_env" >> "$GITHUB_ENV"
   echo "LIBRA_TEST_FIXTURE_CACHE_DIR=$scratch_env/cli-fixtures" >> "$GITHUB_ENV"
 else

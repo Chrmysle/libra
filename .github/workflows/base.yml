@@ -203,6 +203,9 @@ jobs:
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
 
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
+
       - name: Prepare isolated test home
         shell: bash
         run: bash .github/scripts/prepare-test-home.sh libra-ci-home libra-ci-scratch
@@ -287,6 +290,9 @@ jobs:
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
 
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
+
       - name: Prepare isolated test home
         shell: bash
         run: bash .github/scripts/prepare-test-home.sh libra-ci-home libra-ci-scratch
@@ -365,6 +371,9 @@ jobs:
       - name: Ensure Rust toolchain is available
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
+
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
 
       - name: Prepare isolated test home
         shell: bash
@@ -445,6 +454,9 @@ jobs:
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
 
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
+
       - name: Prepare isolated test home
         shell: bash
         run: bash .github/scripts/prepare-test-home.sh libra-ci-home libra-ci-scratch
@@ -523,6 +535,9 @@ jobs:
       - name: Ensure Rust toolchain is available
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
+
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
 
       - name: Prepare isolated test home
         shell: bash
@@ -609,6 +624,9 @@ jobs:
       - name: Ensure Rust toolchain is available
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
+
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
 
       - name: Prepare isolated test home
         shell: bash
@@ -754,6 +772,9 @@ jobs:
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
 
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
+
       - name: Prepare isolated test home
         shell: bash
         run: bash .github/scripts/prepare-test-home.sh libra-redb-ci-home libra-redb-ci-scratch
@@ -823,6 +844,9 @@ jobs:
       - name: Ensure Rust toolchain is available
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
+
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
 
       - name: Prepare isolated test home
         shell: bash
@@ -894,6 +918,9 @@ jobs:
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
 
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
+
       - name: Prepare isolated test home
         shell: bash
         run: bash .github/scripts/prepare-test-home.sh libra-redb-ci-home libra-redb-ci-scratch
@@ -963,6 +990,9 @@ jobs:
       - name: Ensure Rust toolchain is available
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
+
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
 
       - name: Prepare isolated test home
         shell: bash
@@ -1034,6 +1064,9 @@ jobs:
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
 
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
+
       - name: Prepare isolated test home
         shell: bash
         run: bash .github/scripts/prepare-test-home.sh libra-redb-ci-home libra-redb-ci-scratch
@@ -1104,6 +1137,9 @@ jobs:
       - name: Ensure Rust toolchain is available
         shell: bash
         run: bash .github/scripts/ensure-rust-toolchain.sh
+
+      - name: Select offline test tools
+        uses: ./.github/actions/offline-tools
 
       - name: Prepare isolated test home
         shell: bash
