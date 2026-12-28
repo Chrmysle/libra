@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: MIT
+name: Fork performance regression checks
+
+on:
+  push:
+    branches: ['perf/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-perf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    if: github.event.repository.fork == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+      RUST_MIN_STACK: '33554432'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check formatting
+        run: |
+          rustup toolchain install nightly --profile minimal --component rustfmt
+          cargo +nightly fmt --all --check
+      - uses: ./.github/actions/offline-tools
+      - name: Prepare Linux build dependencies
+        run: bash .github/scripts/ensure-gpui-build-deps.sh
+      - name: Run offline regression tests
+        run: |
+          set -euo pipefail
+          cargo test --locked -p libra-ai --no-default-features --features storage-redb,storage-queue --lib -- \
+            hook_field_ legacy_prompt_without_text_flushes_before_next_event moved_sessions_follow_their_location
+          cargo test --locked -p libra --no-default-features --features storage-redb,storage-queue --test compat_matrix_alignment
+          cargo test --locked -p libra --no-default-features --features storage-redb,storage-queue \
+            --test command_test --test compat_suite -- \
+            diff_pairs_raw_z_and_formats_match_git_t4070 issue_834_status_verbose_git_parity_and_readonly \
+            init_from_git_reports_the_source_branch_not_the_default_config diff_tree_combined_patch_stat_and_name_formats_match_git
