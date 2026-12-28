@@ -6554,16 +6554,18 @@ fn issue_834_status_verbose_git_parity_and_readonly() {
     assert_cli_success(&run_libra_command(&["init", "."], lp), "libra init");
     configure_identity_via_cli(lp);
     let run_git = |args: &[&str]| {
-        let out = std::process::Command::new("git")
-            .args(args)
-            .current_dir(gp)
-            .env_clear()
-            .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
-            .env("HOME", gp)
-            .env("LANG", "C")
-            .env("LC_ALL", "C")
-            .output()
-            .expect("spawn git");
+        let out = std::process::Command::new(
+            std::env::var_os("LIBRA_TEST_GIT_BIN").unwrap_or_else(|| "git".into()),
+        )
+        .args(args)
+        .current_dir(gp)
+        .env_clear()
+        .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
+        .env("HOME", gp)
+        .env("LANG", "C")
+        .env("LC_ALL", "C")
+        .output()
+        .expect("spawn git");
         assert!(
             out.status.success(),
             "git {args:?} failed: {}",

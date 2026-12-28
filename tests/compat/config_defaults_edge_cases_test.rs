@@ -315,7 +315,8 @@ impl Fixture {
     fn git_command(&self, cwd: &Path, args: &[&str]) -> Command {
         let git_home = self.home.join("git-home");
         fs::create_dir_all(&git_home).expect("create isolated git home");
-        let mut command = Command::new("git");
+        let mut command =
+            Command::new(std::env::var_os("LIBRA_TEST_GIT_BIN").unwrap_or_else(|| "git".into()));
         command
             .args(args)
             .current_dir(cwd)

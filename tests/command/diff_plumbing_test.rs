@@ -4988,9 +4988,8 @@ fn diff_files_no_patch_clears_all_prior_formats_before_patch() {
 #[test]
 fn diff_tree_combined_all_paths_and_funny_names_t4038() {
     let run_git = |cwd: &std::path::Path, args: &[&str]| -> std::process::Output {
-        const GIT_BIN: &str = if cfg!(windows) { "git" } else { "/usr/bin/git" };
         const DEV_NULL: &str = if cfg!(windows) { "NUL" } else { "/dev/null" };
-        std::process::Command::new(GIT_BIN)
+        std::process::Command::new("git")
             .args(args)
             .current_dir(cwd)
             .env("GIT_CONFIG_GLOBAL", DEV_NULL)
@@ -5368,9 +5367,8 @@ fn diff_tree_combined_patch_stat_and_name_formats_match_git() {
     use std::process::Command;
 
     let run_git = |cwd: &std::path::Path, args: &[&str]| -> Output {
-        const GIT_BIN: &str = if cfg!(windows) { "git" } else { "/usr/bin/git" };
         const DEV_NULL: &str = if cfg!(windows) { "NUL" } else { "/dev/null" };
-        Command::new(GIT_BIN)
+        Command::new("git")
             .args(args)
             .current_dir(cwd)
             .env("GIT_CONFIG_GLOBAL", DEV_NULL)
@@ -5382,7 +5380,7 @@ fn diff_tree_combined_patch_stat_and_name_formats_match_git() {
             .env("GIT_AUTHOR_DATE", "1700000000 +0000")
             .env("GIT_COMMITTER_DATE", "1700000000 +0000")
             .output()
-            .expect("spawn /usr/bin/git")
+            .expect("spawn git")
     };
 
     let libra_repo = TempDir::new().expect("libra tempdir");

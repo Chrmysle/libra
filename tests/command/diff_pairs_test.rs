@@ -30,9 +30,8 @@ fn run_libra_with_stdin(args: &[&str], cwd: &Path, stdin_bytes: &[u8]) -> Output
 }
 
 fn run_git_with_stdin(args: &[&str], cwd: &Path, stdin_bytes: &[u8]) -> Output {
-    const GIT_BIN: &str = if cfg!(windows) { "git" } else { "/usr/bin/git" };
     const DEV_NULL: &str = if cfg!(windows) { "NUL" } else { "/dev/null" };
-    let mut child = Command::new(GIT_BIN)
+    let mut child = Command::new("git")
         .args(args)
         .current_dir(cwd)
         .env("GIT_CONFIG_GLOBAL", DEV_NULL)
@@ -54,7 +53,7 @@ fn run_git_with_stdin(args: &[&str], cwd: &Path, stdin_bytes: &[u8]) -> Output {
 
 /// DFP-08 AC3 & AC4 (TC-1078 / `t4070-diff-pairs.sh#2`):
 /// `libra diff-tree -r -M -C -C -z base new | libra diff-pairs --raw -z`
-/// must match both the upstream `diff-tree` output and `/usr/bin/git`
+/// must match both the upstream `diff-tree` output and `git`
 /// byte-for-byte, and `diff-pairs -z` must also render `-p`, `--stat`,
 /// `--numstat`, `--name-only`, `--name-status`, and batch separators.
 #[test]
