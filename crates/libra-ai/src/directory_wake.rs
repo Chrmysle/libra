@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Best-effort macOS wakeups for filesystem queues. No directory contents
 //! are read here. The caller always rescans and enforces its own locks.
 use std::{

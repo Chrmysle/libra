@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Ordered frame transport with conservative candidate certificates.
 
 use std::{

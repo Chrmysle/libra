@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use aho_corasick::packed;
 use regex::bytes::Regex;
 use regex_syntax::hir::{Hir, HirKind, Look, literal::Extractor};

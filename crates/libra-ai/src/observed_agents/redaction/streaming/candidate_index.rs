@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Shared necessary-marker indices for unchanged source frames.
 //! Negative certificates survive edits only with the independent placeholder
 //! and bounded-prefix proof recorded by `mutation_unsafe`.

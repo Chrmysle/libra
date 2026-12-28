@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Closing-fence validation for the exact shared built-in private-key rules.
 //!
 //! PEM headers end at a class delimiter. JSON values end at an unescaped

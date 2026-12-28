@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Offline test tools
 description: Select a Git with diff-pairs and provision Node for OpenCode tests.
 runs:

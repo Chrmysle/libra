@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::collections::BTreeSet;
 
 fn pascal_to_kebab(name: &str) -> String {

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! One shared sample budget, with original rule priority preserved.
 
 use std::io;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Bounded-window streaming executor.
 //!
 //! Finite rules and certified terminal byte-class runs are supported. Other

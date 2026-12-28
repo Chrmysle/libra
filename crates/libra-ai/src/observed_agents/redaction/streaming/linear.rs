@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! A Unicode counter validator for fixed-count prefixes and one greedy tail.
 //! No expanded NFA is built for repeated Unicode classes.
 

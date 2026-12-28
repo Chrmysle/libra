@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Both engines consume these definitions; constructing a streaming executor
 // must not initialize the full legacy regex set as an accidental side effect.
 pub(super) const DEFAULT_RULE_PATTERNS: &[(&str, &str)] = &[
